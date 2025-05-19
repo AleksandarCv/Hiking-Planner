@@ -36,25 +36,25 @@ public class TestTour2 {
         Luggage powerBank = new Luggage("Power Bank", 8000);
 
         //Add Luggage to Kathrin
-        kathrin.addBackpack(iPad);
-        kathrin.addBackpack(macBook);
-        kathrin.addBackpack(mouse);
+        kathrin.addToBackpack(iPad);
+        kathrin.addToBackpack(macBook);
+        kathrin.addToBackpack(mouse);
 
         //Add luggage to Aleksandars backpack.
-        aleks.addBackpack(water);
-        aleks.addBackpack(shoes);
-        aleks.addBackpack(umbrella);
-        aleks.addBackpack(blanket);
-        aleks.addBackpack(rope);
-        aleks.addBackpack(disinfectant);
+        aleks.addToBackpack(water);
+        aleks.addToBackpack(shoes);
+        aleks.addToBackpack(umbrella);
+        aleks.addToBackpack(blanket);
+        aleks.addToBackpack(rope);
+        aleks.addToBackpack(disinfectant);
 
         //Add luggage to Jans backpack.
-        jan.addBackpack(bike);
-        jan.addBackpack(tent);
+        jan.addToBackpack(bike);
+        jan.addToBackpack(tent);
 
         //Add luggage to Carls backpack.
-        carl.addBackpack(soundsystem);
-        carl.addBackpack(powerBank);
+        carl.addToBackpack(soundsystem);
+        carl.addToBackpack(powerBank);
 
 
         //Add Participants to tour.
