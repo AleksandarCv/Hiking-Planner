@@ -1,5 +1,6 @@
 package th.rosenheim.oop;
 
+//This is the super class of Participants and Tourguide
 public abstract class Person {
 
     private String name;
@@ -8,7 +9,7 @@ public abstract class Person {
         this.name = name;
     }
 
-    //KOMMENTAR FEHLT
+    //We need this method for the Participants and Tourguide .toString.
     public String getName(){
         return name;
     }

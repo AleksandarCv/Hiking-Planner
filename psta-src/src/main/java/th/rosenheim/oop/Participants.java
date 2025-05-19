@@ -5,46 +5,50 @@ import java.util.ArrayList;
 public class Participants extends Person {
 
     private int age;
+    private int backpackWeightGramm = 0;
     private ArrayList<Luggage> backpack;
 
-    //For the tourparticipants we need the name, the age, and create a
+    //For the tour participants we need the name, the age, and create a "backpack".
     public Participants(String name, int age){
         super(name);
         this.age = age;
         this.backpack = new ArrayList<>();
     }
 
-    //We have to sort the participants by age for the Tour.sortLuggage() method.
-    //BEGRÜNDUNG
+    //We add here the luggage to the backpack and track the weight of the backpack.
+    public void addToBackpack(Luggage l){
+        backpack.add(l);
+        backpackWeightGramm += l.getWeight();
+    }
+
+    //We clear the content of the backpack and reset the weight.
+    public void clearBackpack(){
+        backpack.clear();
+        backpackWeightGramm = 0;
+    }
+
+    //We need the weight of the backpack for the Tour.sortLuggage method.
+    public int getBackpackWeightGramm(){
+        return backpackWeightGramm;
+    }
+
+    //We need the age for the Tour.sortLuggage method.
     public int getAge(){
         return age;
     }
 
-    //KOMMENTAR fehlt
+    //We need the luggage of the participants to sort in Tour.sortLuggage method.
     public ArrayList<Luggage> getLuggage(){
         return backpack;
     }
 
-    //KOMMENTAR FEHLT
-    public void clearLuggage(){
-        backpack.clear();
-    }
-
-    //KOMMENTAR FEHLT
-    public void addBackpack(Luggage l){
-        backpack.add(l);
-    }
-
-    //This string returns the participant and the values of backpack (luggage)
+    //This string returns the participant and the values of the backpack (luggage).
     @Override
     public String toString(){
 
         StringBuilder sb = new StringBuilder();
-
-        sb.append("Participant: " + super.getName() + "\n");
-        sb.append("Backpack: " + "\n");
-
-        //We have to ensure, that the last luggage of the backpack prints a ".".
+        sb.append(super.getName() + " (" + age + ")" + " brings ");
+        
         for(int i = 0; i < backpack.size(); i++){
             if(i < backpack.size()-1){
                 sb.append(backpack.get(i).getName() + " (" + backpack.get(i).getWeight() + " gramm), ");
@@ -52,6 +56,7 @@ public class Participants extends Person {
                 sb.append(backpack.get(i).getName() + " (" + backpack.get(i).getWeight() + " gramm). ");
             }
         }
+
         return sb.toString();
     }
 }

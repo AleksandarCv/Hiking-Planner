@@ -20,4 +20,10 @@ public class Luggage {
     public String getName(){
         return name;
     }
+
+    //We need the name and weight for the Participants.toString method.
+    @Override
+    public String toString(){
+        return name + " (" + weight + " gramm)";
+    }
 }

@@ -6,4 +6,10 @@ public class Tourguide extends Person {
     public Tourguide(String name){
         super(name);
     }
+
+    //We need the name for Tour.toString.
+    @Override
+    public String getName() {
+        return super.getName();
+    }
 }
