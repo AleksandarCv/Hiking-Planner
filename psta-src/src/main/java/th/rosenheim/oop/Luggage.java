@@ -11,12 +11,12 @@ public class Luggage {
         this.weight = weight;
     }
 
-    //We need the weight for the sort algorithm in the Tour class
+    //We need the weight for the sort algorithm in the Tour class.
     public int getWeight(){
         return weight;
     }
 
-    //KOMMENTAR FEHLT
+    //We need the name for Participants.toString, to show the values of the backpack.
     public String getName(){
         return name;
     }
