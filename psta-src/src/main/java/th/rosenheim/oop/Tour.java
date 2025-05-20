@@ -1,5 +1,6 @@
 package th.rosenheim.oop;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;
@@ -13,10 +14,13 @@ public class Tour {
     private int length;
     private Tourguide tourguide;
     private ArrayList<Participants> participantsTour;
+    StringBuilder preSort;
+    StringBuilder duringSort;
+    StringBuilder afterSort;
 
     //Thats the constructor which receives the needed attributes for the tour.
     //We receive a ArrayList with the participants.
-    public Tour(String title, String date, String tourType, int duration, int length, Tourguide tourguide){
+    public Tour(String title, String date, String tourType, int duration, int length, Tourguide tourguide) {
         this.title = title;
         this.date = date;
         this.tourType = tourType;
@@ -24,11 +28,15 @@ public class Tour {
         this.length = length;
         this.tourguide = tourguide;
         participantsTour = new ArrayList<>();
+        this.preSort = tourToString();
+        this.duringSort = new StringBuilder();
+        this.afterSort = new StringBuilder();
     }
 
     //Adding a participant to the tour.
-    public void addParticipant(Participants p){
+    public void addParticipant(Participants p) {
         participantsTour.add(p);
+        preSort.append("- " + p + "  \n");
     }
 
     //That is our sort-algorithm.
@@ -53,12 +61,14 @@ public class Tour {
 
         //We sort the luggage by weight.
         sortedLuggage.sort(Comparator.comparingInt(Luggage::getWeight).reversed());
-        //We print the sortedLuggage
-        System.out.println("Luggage is sorted by weight: ");
-        for(Luggage l : sortedLuggage){
-            System.out.println(l);
+
+
+        //KOMMENTAR FEHLT
+        duringSort.append("### Luggage is sorted by weight:  \n");
+        for (Luggage l : sortedLuggage) {
+            duringSort.append(l);
         }
-        System.out.println();
+        duringSort.append("  \n");
 
         //We create a iterator for the participants.
         Iterator<Participants> participantsIterator = participantsTour.iterator();
@@ -77,9 +87,8 @@ public class Tour {
             }
         }
 
-        //We should display the result of the algorithm.
-        System.out.println("We sorted and assigned the luggage according to our safety rule: ");
-        System.out.println(this);
+        //KOMMENTAR FEHLT!!!
+        afterSort.append(tourToString());
     }
 
     //We add here the sorted luggage.
@@ -88,29 +97,29 @@ public class Tour {
         //We save the next participant to p.
         Participants p = participantsIterator.next();
 
-        //Is the person >= 5 years old?
+        //Is the person > 14 years old?
         //Yes -> add luggage
         //No -> else if
-        if (p.getAge() >= 5) {
+        if (p.getAge() > 14) {
             p.addToBackpack(l);
             return participantsIterator;
         }
-        //Child is under 5 years old.
-        //The luggage and the backpack weighs unter 5000 gramm?
+        //Child is <= 14 years old.
+        //The luggage and the backpack weighs unter 5000 gramm AND the child is older than 5?
         //Yes -> add luggage
         //No -> else
-        else if (l.getWeight() < 5000 && p.getBackpackWeightGramm() < 5000) {
+        else if (p.getAge() > 5 && l.getWeight() < 5000 && p.getBackpackWeightGramm() < 5000) {
             p.addToBackpack(l);
             return participantsIterator;
         }
-        //Child is under 5 years old, the luggage and the backpack weighs more than 5000 gramms.
+        //Child is under 5 years old or its between 5 and 14 but has a backpack weight more than 5000 gramms.
         else {
             //We have to get the next participant.
             //Is there a next participant?
             //Yes -> we call Tour.addSortedLuggage (recursive).
             //No -> else.
             if (participantsIterator.hasNext()) {
-               return addSortedLuggage(participantsIterator, l);
+                return addSortedLuggage(participantsIterator, l);
             }
             //There is no next participant -> reset the iterator.
             //we call Tour.addSortedLuggage (recursive).
@@ -122,15 +131,46 @@ public class Tour {
     }
 
     //NOCH NICHT FERTIG
-    @Override
-    public String toString(){
+    public StringBuilder tourToString() {
         StringBuilder sb = new StringBuilder();
 
-        for(Participants p : participantsTour){
-            sb.append(p.toString() + "\n");
+        sb.append("# \uD83E\uDD7E Tour: " + title + "  \n");
+        sb.append("\uD83D\uDCC5 Date: " + date + "  \n");
+        sb.append("\uD83E\uDDED Type: " + tourType + "  \n");
+        sb.append("\uD83D\uDD52 Duration " + duration + " hour(s)  \n");
+        sb.append("\uD83D\uDCCF Length: " + length + " kilometers  \n");
+        sb.append("\uD83D\uDC65 Participants: " + "  \n");
+
+
+
+        for (Participants p : participantsTour) {
+            sb.append("- " + p + "  \n");
         }
 
-        return sb.toString();
+        sb.append("    \n");
+
+        return sb;
+    }
+
+
+
+    //KOMMENTAR FEHLT
+    public void createMarkdown() {
+
+        StringBuilder fullTour = new StringBuilder();
+        fullTour.append(preSort);
+        fullTour.append(duringSort);
+        fullTour.append(afterSort + "**We sorted and assigned the luggage according to our safety rule!**  \n");
+
+        try {
+            java.nio.file.Path outputDir = java.nio.file.Paths.get("output");
+            if (!java.nio.file.Files.exists(outputDir)) {
+                java.nio.file.Files.createDirectories(outputDir);
+            }
+            java.nio.file.Files.write(java.nio.file.Paths.get("output/" + title + "_" + date + ".md"), fullTour.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
 

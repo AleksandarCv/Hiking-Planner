@@ -6,13 +6,12 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
 public class TestTour2 {
-    Tour tour2;
 
     @Test
     public void prepareTour2(){
 
         //Create tour.
-        tour2 = new Tour("Simsee-Tour", "30.05.2025", "Extreme Tour", 3, 45, new Tourguide("Nicolas"));
+        Tour tour2 = new Tour("Simsee-Tour", "30.05.2025", "Extreme Tour", 3, 45, new Tourguide("Nicolas"));
 
         //List of participants.
         Participants kathrin = new Participants("Kathrin", 24);
@@ -62,15 +61,11 @@ public class TestTour2 {
         tour2.addParticipant(aleks);
         tour2.addParticipant(jan);
         tour2.addParticipant(carl);
-    }
 
-    @Test
-    public void sortTour2(){
-
+        //Sort algorithm
         tour2.sortLuggage();
 
-
-
+        //Create Markdown
+        tour2.createMarkdown();
     }
-
 }

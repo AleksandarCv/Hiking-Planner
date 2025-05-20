@@ -48,9 +48,13 @@ public class Participants extends Person {
 
         StringBuilder sb = new StringBuilder();
         sb.append(super.getName() + " (" + age + ")" + " brings ");
-        
+
+        if(backpack.isEmpty()){
+            sb.append("nothing.");
+        }
+
         for(int i = 0; i < backpack.size(); i++){
-            if(i < backpack.size()-1){
+            if (i < backpack.size()-1){
                 sb.append(backpack.get(i).getName() + " (" + backpack.get(i).getWeight() + " gramm), ");
             } else {
                 sb.append(backpack.get(i).getName() + " (" + backpack.get(i).getWeight() + " gramm). ");

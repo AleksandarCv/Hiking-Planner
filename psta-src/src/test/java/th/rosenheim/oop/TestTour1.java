@@ -7,8 +7,6 @@ import java.util.ArrayList;
 
 public class TestTour1 {
 
-    Tour tour1;
-
     @Test
     public void prepareTour1(){
 
@@ -71,13 +69,11 @@ public class TestTour1 {
         tour1.addParticipant(carl);
         tour1.addParticipant(jonas);
         tour1.addParticipant(janni);
+
+        //Sort algorithm
+        tour1.sortLuggage();
+
+        //Create markdown
+        tour1.createMarkdown();
     }
-
-    @Test
-    public void sortTour(){
-
-
-    }
-
-
 }

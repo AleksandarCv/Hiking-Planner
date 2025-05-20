@@ -8,9 +8,9 @@ public class App {
 
     public static void main(String[] args) {
         Participants timo = new Participants("Timo", 24);
-        timo.addBackpack(new Luggage("MacBook", 6000));
-        timo.addBackpack(new Luggage("iPad Pro", 9000));
-        timo.addBackpack(new Luggage("Mouse", 100));
+        timo.addToBackpack(new Luggage("MacBook", 6000));
+        timo.addToBackpack(new Luggage("iPad Pro", 9000));
+        timo.addToBackpack(new Luggage("Mouse", 100));
 
 
         Participants patrick = new Participants("Patrick", 26);
@@ -28,8 +28,8 @@ public class App {
         tour1.addParticipant(patrick);
         tour1.addParticipant(aleks);
 
-        System.out.println(tour1);
-
         tour1.sortLuggage();
+
+        tour1.createMarkdown();
     }
 }
