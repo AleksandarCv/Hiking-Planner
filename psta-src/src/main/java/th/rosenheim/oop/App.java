@@ -1,8 +1,5 @@
 package th.rosenheim.oop;
 
-
-import java.util.ArrayList;
-
 public class App {
 
 

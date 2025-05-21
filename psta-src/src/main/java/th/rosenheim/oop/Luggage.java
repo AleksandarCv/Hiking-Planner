@@ -1,5 +1,6 @@
 package th.rosenheim.oop;
 
+//In this class we create the luggage.
 public class Luggage {
 
     private String name;

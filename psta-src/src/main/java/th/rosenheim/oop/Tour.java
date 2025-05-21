@@ -1,11 +1,14 @@
 package th.rosenheim.oop;
 
+import th.rosenheim.oop.interfaces.TourInterface;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;
 
-public class Tour {
+//This is the class where we create and manage the tour and its participants.
+public class Tour implements TourInterface {
 
     private String title;
     private String date;
@@ -14,9 +17,9 @@ public class Tour {
     private int length;
     private Tourguide tourguide;
     private ArrayList<Participants> participantsTour;
-    StringBuilder preSort;
-    StringBuilder duringSort;
-    StringBuilder afterSort;
+    private StringBuilder preSort;
+    private StringBuilder duringSort;
+    private StringBuilder afterSort;
 
     //Thats the constructor which receives the needed attributes for the tour.
     //We receive a ArrayList with the participants.
@@ -59,16 +62,13 @@ public class Tour {
             p.clearBackpack();
         }
 
-        //We sort the luggage by weight.
+        //We sort the luggage by weight and save it into a StringBuilder
         sortedLuggage.sort(Comparator.comparingInt(Luggage::getWeight).reversed());
-
-
-        //KOMMENTAR FEHLT
         duringSort.append("### Luggage is sorted by weight:  \n");
         for (Luggage l : sortedLuggage) {
             duringSort.append(l);
         }
-        duringSort.append("  \n");
+        duringSort.append("\n \n");
 
         //We create a iterator for the participants.
         Iterator<Participants> participantsIterator = participantsTour.iterator();
@@ -87,10 +87,12 @@ public class Tour {
             }
         }
 
-        //KOMMENTAR FEHLT!!!
+        //After sorting all luggage and adding it to the participants we want to save it in the StringBuilder.
+        duringSort.append("  \n");
         afterSort.append(tourToString());
     }
 
+    //String Dokumentation fehlt!!!!!
     //We add here the sorted luggage.
     public Iterator<Participants> addSortedLuggage(Iterator<Participants> participantsIterator, Luggage l) {
 
@@ -102,6 +104,7 @@ public class Tour {
         //No -> else if
         if (p.getAge() > 14) {
             p.addToBackpack(l);
+            duringSort.append("- " + p.getName() + " takes " + l.getName() + " with " + l.getWeight() + " gramm  \n");
             return participantsIterator;
         }
         //Child is <= 14 years old.
@@ -110,9 +113,10 @@ public class Tour {
         //No -> else
         else if (p.getAge() > 5 && l.getWeight() < 5000 && p.getBackpackWeightGramm() < 5000) {
             p.addToBackpack(l);
+            duringSort.append("- " + p.getName() + " takes " + l.getName() + " with " + l.getWeight() + " gramm  \n");
             return participantsIterator;
         }
-        //Child is under 5 years old or its between 5 and 14 but has a backpack weight more than 5000 gramms.
+        //Child is <= 5 years old or its between 6 and 14 but has a backpack weight more than 5000 gramms.
         else {
             //We have to get the next participant.
             //Is there a next participant?
@@ -130,7 +134,7 @@ public class Tour {
         }
     }
 
-    //NOCH NICHT FERTIG
+    //This method how the tour will be printed.
     public StringBuilder tourToString() {
         StringBuilder sb = new StringBuilder();
 
@@ -141,27 +145,25 @@ public class Tour {
         sb.append("\uD83D\uDCCF Length: " + length + " kilometers  \n");
         sb.append("\uD83D\uDC65 Participants: " + "  \n");
 
-
-
         for (Participants p : participantsTour) {
             sb.append("- " + p + "  \n");
         }
 
         sb.append("    \n");
-
         return sb;
     }
 
-
-
-    //KOMMENTAR FEHLT
+    //We create here the markdown file
     public void createMarkdown() {
 
+        //We "combine" the StringBuilder objects for pre-, during- and afterSort.
         StringBuilder fullTour = new StringBuilder();
-        fullTour.append(preSort);
+        fullTour.append(preSort + "\n");
         fullTour.append(duringSort);
         fullTour.append(afterSort + "**We sorted and assigned the luggage according to our safety rule!**  \n");
 
+        //We create here the markdown file.
+        //If it catches a IOException, then it will printStackTrace.
         try {
             java.nio.file.Path outputDir = java.nio.file.Paths.get("output");
             if (!java.nio.file.Files.exists(outputDir)) {
@@ -171,6 +173,10 @@ public class Tour {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+        //This prints the whole info to the console
+        System.out.println(fullTour.toString());
+        System.out.println("MARKDOWN CREATED!!");
     }
 }
 

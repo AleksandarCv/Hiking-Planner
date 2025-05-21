@@ -2,6 +2,7 @@ package th.rosenheim.oop;
 
 import java.util.ArrayList;
 
+//In this class we create the participants and manage their backpack.
 public class Participants extends Person {
 
     private int age;

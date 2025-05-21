@@ -11,7 +11,7 @@ public class TestTour2 {
     public void prepareTour2(){
 
         //Create tour.
-        Tour tour2 = new Tour("Simsee-Tour", "30.05.2025", "Extreme Tour", 3, 45, new Tourguide("Nicolas"));
+        Tour tour2 = new Tour("Mount-Everest-Tour", "30.05.2025", "Extreme Tour", 3, 45, new Tourguide("Nicolas"));
 
         //List of participants.
         Participants kathrin = new Participants("Kathrin", 24);

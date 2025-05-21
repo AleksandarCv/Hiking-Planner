@@ -1,5 +1,6 @@
 package th.rosenheim.oop;
 
+//This is the class where we create the tourguide.
 public class Tourguide extends Person {
 
     //Uses the constructor of the super class (Person).
