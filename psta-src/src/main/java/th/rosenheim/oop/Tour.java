@@ -80,6 +80,7 @@ public class Tour implements TourInterface {
             if (participantsIterator.hasNext()) {
                 participantsIterator = addSortedLuggage(participantsIterator, l);
             }
+
             //If there is no next participant reset the iterator.
             else {
                 participantsIterator = participantsTour.iterator();
@@ -92,7 +93,6 @@ public class Tour implements TourInterface {
         afterSort.append(tourToString());
     }
 
-    //String Dokumentation fehlt!!!!!
     //We add here the sorted luggage.
     public Iterator<Participants> addSortedLuggage(Iterator<Participants> participantsIterator, Luggage l) {
 
